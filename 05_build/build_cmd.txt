@@ -1,0 +1,7 @@
+python -m PyInstaller --noconsole --onefile --icon=icon.ico EEPROM_Reader.py
+
+
+python -m PyInstaller --noconsole --onefile --exclude-module pandas --exclude-module numpy --exclude-module matplotlib --icon=icon.ico EEPROM_Reader-lite.py
+
+
+powershell -ExecutionPolicy Bypass -File build_release.ps1

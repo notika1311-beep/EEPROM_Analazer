@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <SccProjectName />
+    <SccLocalPath />
+    <Keyword>MFCProj</Keyword>
+    <ProjectGuid>{72B487D4-4629-4D12-9E7A-060CD08C950E}</ProjectGuid>
+    <WindowsTargetPlatformVersion>10.0.17763.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v141</PlatformToolset>
+    <UseOfMfc>Dynamic</UseOfMfc>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v141</PlatformToolset>
+    <UseOfMfc>Dynamic</UseOfMfc>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.Cpp.UpgradeFromVC60.props" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.Cpp.UpgradeFromVC60.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <OutDir>Debug\</OutDir>
+    <IntDir>Debug\</IntDir>
+    <LinkIncremental>true</LinkIncremental>
+    <TargetName>AlphaDM</TargetName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <OutDir>.\Release\</OutDir>
+    <IntDir>.\Release\</IntDir>
+    <LinkIncremental>false</LinkIncremental>
+    <TargetName>AlphaDM</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <InlineFunctionExpansion>Default</InlineFunctionExpansion>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <Optimization>Disabled</Optimization>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <WarningLevel>Level3</WarningLevel>
+      <MinimalRebuild>true</MinimalRebuild>
+      <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
+      <PreprocessorDefinitions>WIN32;_CRT_SECURE_NO_WARNINGS;_DEBUG;_WINDOWS;UNIX_HOST;USE_MALLOC_STACK;USE_MALLOC_HEAP;PICOC_LIBRARY;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AssemblerListingLocation>Debug\</AssemblerListingLocation>
+      <BrowseInformation>true</BrowseInformation>
+      <PrecompiledHeaderOutputFile>Debug\R2D.pch</PrecompiledHeaderOutputFile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>stdafx.h</PrecompiledHeaderFile>
+      <ObjectFileName>Debug\</ObjectFileName>
+      <ProgramDataBaseFileName>Debug\</ProgramDataBaseFileName>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <StructMemberAlignment>4Bytes</StructMemberAlignment>
+      <AdditionalOptions>$(ExternalCompilerOptions)</AdditionalOptions>
+    </ClCompile>
+    <Midl>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <TypeLibraryName>.\Debug\R2D.tlb</TypeLibraryName>
+      <MkTypLibCompatible>true</MkTypLibCompatible>
+      <TargetEnvironment>Win32</TargetEnvironment>
+    </Midl>
+    <ResourceCompile>
+      <Culture>0x0412</Culture>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+    <Bscmake>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <OutputFile>Debug\R2D.exe</OutputFile>
+    </Bscmake>
+    <Link>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Windows</SubSystem>
+      <OutputFile>Debug/AlphaDM.exe</OutputFile>
+      <AdditionalDependencies>winmm.lib;./PS/Libs/Debug/AsnCodec.lib;./PS/Libs/Debug/LogDecoder.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <Manifest>
+      <EnableDpiAwareness>false</EnableDpiAwareness>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <InlineFunctionExpansion>Default</InlineFunctionExpansion>
+      <StringPooling>true</StringPooling>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <Optimization>MaxSpeed</Optimization>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>WIN32;_CRT_SECURE_NO_WARNINGS;NDEBUG;_WINDOWS;UNIX_HOST;USE_MALLOC_STACK;USE_MALLOC_HEAP;PICOC_LIBRARY;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AssemblerListingLocation>Release\</AssemblerListingLocation>
+      <BrowseInformation>true</BrowseInformation>
+      <PrecompiledHeaderOutputFile>Release\R2D.pch</PrecompiledHeaderOutputFile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>stdafx.h</PrecompiledHeaderFile>
+      <ObjectFileName>Release\</ObjectFileName>
+      <ProgramDataBaseFileName>Release\</ProgramDataBaseFileName>
+      <StructMemberAlignment>4Bytes</StructMemberAlignment>
+      <AdditionalOptions>$(ExternalCompilerOptions)</AdditionalOptions>
+    </ClCompile>
+    <Midl>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <TypeLibraryName>.\Release\R2D.tlb</TypeLibraryName>
+      <MkTypLibCompatible>true</MkTypLibCompatible>
+      <TargetEnvironment>Win32</TargetEnvironment>
+    </Midl>
+    <ResourceCompile>
+      <Culture>0x0412</Culture>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+    <Bscmake>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <OutputFile>.\Release\R2D.bsc</OutputFile>
+    </Bscmake>
+    <Link>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <SubSystem>Windows</SubSystem>
+      <OutputFile>Release/AlphaDM.exe</OutputFile>
+      <AdditionalDependencies>winmm.lib;./PS/Libs/Release/AsnCodec.lib;./PS/Libs/Release/LogDecoder.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <Manifest>
+      <EnableDpiAwareness>false</EnableDpiAwareness>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="2DPushGraph.cpp" />
+    <ClCompile Include="aria.cpp" />
+    <ClCompile Include="CLICDialog.cpp" />
+    <ClCompile Include="ClientSocket.cpp" />
+    <ClCompile Include="Comm.cpp" />
+    <ClCompile Include="DlgAtCommand.cpp" />
+    <ClCompile Include="DlgElfSymbol.cpp" />
+    <ClCompile Include="DlgExportData.cpp" />
+    <ClCompile Include="DlgFdpMask.cpp" />
+    <ClCompile Include="DlgFilter.cpp" />
+    <ClCompile Include="DlgGoto.cpp" />
+    <ClCompile Include="DlgGraph.cpp" />
+    <ClCompile Include="DlgInterpWindow.cpp" />
+    <ClCompile Include="DlgListViewer.cpp" />
+    <ClCompile Include="DlgLogin.cpp" />
+    <ClCompile Include="DlgMacro.cpp" />
+    <ClCompile Include="DlgMeasPlot.cpp" />
+    <ClCompile Include="DlgMemDump.cpp" />
+    <ClCompile Include="DlgNVMAnal.cpp" />
+    <ClCompile Include="DlgOutDebug.cpp" />
+    <ClCompile Include="DlgPlot.cpp" />
+    <ClCompile Include="DlgProgress.cpp" />
+    <ClCompile Include="DlgSaveLine.cpp" />
+    <ClCompile Include="DlgTcpServerInfo.cpp" />
+    <ClCompile Include="DlgTerm.cpp" />
+    <ClCompile Include="DlgTrigger.cpp" />
+    <ClCompile Include="DlgUeStatus.cpp" />
+    <ClCompile Include="DlgVT100.cpp" />
+    <ClCompile Include="DlgWaitOk.cpp" />
+    <ClCompile Include="DlgWiresharkOption.cpp" />
+    <ClCompile Include="EnumSerial.cpp" />
+    <ClCompile Include="FdpDic.cpp" />
+    <ClCompile Include="FileVector.cpp" />
+    <ClCompile Include="Find.cpp" />
+    <ClCompile Include="Interpreter.cpp" />
+    <ClCompile Include="License.cpp" />
+    <ClCompile Include="lineplot.cpp" />
+    <ClCompile Include="ListCtrlEx.cpp" />
+    <ClCompile Include="MsgCodeParser.cpp" />
+    <ClCompile Include="NVMAnal.cpp" />
+    <ClCompile Include="os_fifo.cpp" />
+    <ClCompile Include="os_pipe.cpp" />
+    <ClCompile Include="picoc\clibrary.cpp" />
+    <ClCompile Include="picoc\cstdlib\ctype.cpp" />
+    <ClCompile Include="picoc\cstdlib\errno.cpp" />
+    <ClCompile Include="picoc\cstdlib\math.cpp" />
+    <ClCompile Include="picoc\cstdlib\stdbool.cpp" />
+    <ClCompile Include="picoc\cstdlib\stdio.cpp" />
+    <ClCompile Include="picoc\cstdlib\stdlib.cpp" />
+    <ClCompile Include="picoc\cstdlib\string.cpp" />
+    <ClCompile Include="picoc\cstdlib\time.cpp" />
+    <ClCompile Include="picoc\expression.cpp" />
+    <ClCompile Include="picoc\heap.cpp" />
+    <ClCompile Include="picoc\include.cpp" />
+    <ClCompile Include="picoc\lex.cpp" />
+    <ClCompile Include="picoc\library_unix.cpp" />
+    <ClCompile Include="picoc\parse.cpp" />
+    <ClCompile Include="picoc\picoc.cpp" />
+    <ClCompile Include="picoc\platform.cpp" />
+    <ClCompile Include="picoc\platform_unix.cpp" />
+    <ClCompile Include="picoc\table.cpp" />
+    <ClCompile Include="picoc\type.cpp" />
+    <ClCompile Include="picoc\variable.cpp" />
+    <ClCompile Include="PsLogDlg.cpp" />
+    <ClCompile Include="PsLogFile.cpp" />
+    <ClCompile Include="PS\mac_lte_pcap.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="PS\pslogapi.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="PS\sqlite3.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+      <BrowseInformation Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</BrowseInformation>
+      <BrowseInformation Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</BrowseInformation>
+    </ClCompile>
+    <ClCompile Include="R2D.cpp" />
+    <ClCompile Include="R2DDlg.cpp" />
+    <ClCompile Include="ReadCoff.cpp" />
+    <ClCompile Include="ReadElf.cpp" />
+    <ClCompile Include="StdAfx.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">stdafx.h</PrecompiledHeaderFile>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">stdafx.h</PrecompiledHeaderFile>
+    </ClCompile>
+    <ClCompile Include="unzip.cpp" />
+    <ClCompile Include="XModem.cpp" />
+    <ClCompile Include="zip.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="R2D.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="2DPushGraph.h" />
+    <ClInclude Include="aria.h" />
+    <ClInclude Include="CLICDialog.h" />
+    <ClInclude Include="ClientSocket.h" />
+    <ClInclude Include="Comm.h" />
+    <ClInclude Include="DlgAtCommand.h" />
+    <ClInclude Include="DlgElfSymbol.h" />
+    <ClInclude Include="DlgExportData.h" />
+    <ClInclude Include="DlgFdpMask.h" />
+    <ClInclude Include="DlgFilter.h" />
+    <ClInclude Include="DlgGoto.h" />
+    <ClInclude Include="DlgGraph.h" />
+    <ClInclude Include="DlgInterpWindow.h" />
+    <ClInclude Include="DlgListViewer.h" />
+    <ClInclude Include="DlgLogin.h" />
+    <ClInclude Include="DlgMacro.h" />
+    <ClInclude Include="DlgMeasPlot.h" />
+    <ClInclude Include="DlgMemDump.h" />
+    <ClInclude Include="DlgNVMAnal.h" />
+    <ClInclude Include="DlgOutDebug.h" />
+    <ClInclude Include="DlgPlot.h" />
+    <ClInclude Include="DlgProgress.h" />
+    <ClInclude Include="DlgSaveLine.h" />
+    <ClInclude Include="DlgTcpServerInfo.h" />
+    <ClInclude Include="DlgTerm.h" />
+    <ClInclude Include="DlgTrigger.h" />
+    <ClInclude Include="DlgUeStatus.h" />
+    <ClInclude Include="DlgVT100.h" />
+    <ClInclude Include="DlgWaitOk.h" />
+    <ClInclude Include="DlgWiresharkOption.h" />
+    <ClInclude Include="EnumSerial.h" />
+    <ClInclude Include="FdpDic.h" />
+    <ClInclude Include="FileVector.h" />
+    <ClInclude Include="Find.h" />
+    <ClInclude Include="Interpreter.h" />
+    <ClInclude Include="License.h" />
+    <ClInclude Include="ListCtrlEx.h" />
+    <ClInclude Include="MsgCodeParser.h" />
+    <ClInclude Include="NVMAnal.h" />
+    <ClInclude Include="os_fifo.h" />
+    <ClInclude Include="os_pipe.h" />
+    <ClInclude Include="picoc\interpreter.h" />
+    <ClInclude Include="picoc\picoc.h" />
+    <ClInclude Include="picoc\platform.h" />
+    <ClInclude Include="PsLogDlg.h" />
+    <ClInclude Include="PsLogFile.h" />
+    <ClInclude Include="PS\dec_type.h" />
+    <ClInclude Include="PS\dec_util.h" />
+    <ClInclude Include="PS\mac_lte_pcap.h" />
+    <ClInclude Include="PS\main_dec.h" />
+    <ClInclude Include="PS\packet_mac_lte.h" />
+    <ClInclude Include="PS\pslogapi.h" />
+    <ClInclude Include="PS\sqlite3.h" />
+    <ClInclude Include="R2D.h" />
+    <ClInclude Include="R2DDlg.h" />
+    <ClInclude Include="ReadCoff.h" />
+    <ClInclude Include="ReadElf.h" />
+    <ClInclude Include="Resource.h" />
+    <ClInclude Include="StdAfx.h" />
+    <ClInclude Include="unzip.h" />
+    <ClInclude Include="XModem.h" />
+    <ClInclude Include="zip.h" />
+    <ClInclude Include="Define.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="res\R2D.ico" />
+    <Image Include="res\toolbar1.bmp" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="res\R2D.rc2" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="ReadMe.txt" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

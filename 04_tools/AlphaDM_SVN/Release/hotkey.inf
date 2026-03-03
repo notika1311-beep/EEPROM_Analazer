@@ -1,0 +1,7 @@
+# hotkey example file
+
+# ALT+1
+1,cal rxm 3 2525 4 0 0 10
+2,cal rxstop
+3,cal txpm 3 20525 4 0 0 1
+4,cal txstop

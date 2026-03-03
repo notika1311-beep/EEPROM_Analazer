@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual env
+.venv/
+venv/
+env/
+
+# Build artifacts
+05_build/_build_tmp/
+05_build/build/
+*.spec
+
+# Deploy artifacts
+06_deploy/*.exe
+
+# Editor / OS
+.idea/
+.vscode/
+*.swp
+Thumbs.db
+Desktop.ini
+

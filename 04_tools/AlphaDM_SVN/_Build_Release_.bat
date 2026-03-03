@@ -1,0 +1,76 @@
+@ECHO OFF
+
+WHERE /Q MSBuild.exe
+IF %ERRORLEVEL% NEQ 0 (ECHO ERROR: Cannot locate MSBuild !! & EXIT /B 1)
+
+SETLOCAL ENABLEDELAYEDEXPANSION
+
+SET PROJECTFILE=R2D.vcxproj
+SET BUILDOPTION=
+SET RESOURCEFILE=R2D.rc
+SET VERSIONFILE=Define.h
+
+MSBuild %PROJECTFILE% /target:Rebuild /property:Configuration=Release /p:ExternalCompilerOptions="%BUILDOPTION%"
+IF %ERRORLEVEL% NEQ 0 GOTO END_BATCH
+
+SET VERSIONLINE=
+SET VER_MAJOR=
+SET VER_MINOR=
+SET VERSIONTEXT=
+FOR /F "usebackq tokens=1,2" %%G IN (`
+    findstr "PRODUCTVERSION" "%RESOURCEFILE%"
+`) DO (
+    SET VERSIONLINE=%%H
+)
+IF NOT "%VERSIONLINE%" == "" (
+    FOR /F "tokens=1,2 delims=," %%G IN ("%VERSIONLINE%") DO (
+        SET VER_MAJOR=%%G
+        SET VER_MINOR=%%H
+    )
+)
+IF NOT "%VER_MAJOR%" == "" (
+    IF NOT "%VER_MINOR%" == "" (
+        SET VERSIONTEXT=V%VER_MAJOR%.%VER_MINOR%
+    )
+)
+
+SET CAPTIONLINE=
+SET CAPTIONTEXT=
+SET VERSIONINFO=
+FOR /F "usebackq tokens=*" %%G IN (`
+    findstr /R "^[^/]*#define.*CAPTIONNAME" "%VERSIONFILE%"
+`) DO (
+    SET CAPTIONLINE=%%G
+)
+SET CAPTIONLINE=%CAPTIONLINE:&=n%
+SET CAPTIONLINE=%CAPTIONLINE:"='%
+IF NOT "%CAPTIONLINE%" == "" (
+    FOR /F "tokens=2 delims='" %%G IN ("%CAPTIONLINE%") DO (
+        SET CAPTIONTEXT=%%G
+    )
+    IF NOT "!CAPTIONTEXT!" == "" (
+        FOR %%G IN (!CAPTIONTEXT!) DO (
+            SET VERSIONINFO=%%G
+        )
+    )
+)
+
+SET OLDFILENAME=Release\AlphaDM.exe
+SET NEWFILENAME=Release\AlphaDM_%VERSIONTEXT%_%VERSIONINFO%.exe
+
+IF EXIST "%OLDFILENAME%" (
+    DEL "%NEWFILENAME%"
+    IF NOT EXIST "%NEWFILENAME%" (
+        COPY "%OLDFILENAME%" "%NEWFILENAME%"
+        DIR "%NEWFILENAME%"
+    ) ELSE ( 
+        DIR "%OLDFILENAME%"
+    )
+) ELSE (
+    ECHO "%OLDFILENAME%" NOT FOUND !!
+)
+
+:END_BATCH
+ENDLOCAL
+PAUSE
+
